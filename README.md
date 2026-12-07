@@ -8,7 +8,7 @@ A production-focused MERN storefront with whole-Toman pricing, Zarinpal checkout
 
 <p>
   <a href="https://github.com/ItsWanheda/mern-ecommerce/actions/workflows/ci.yml"><img src="https://github.com/ItsWanheda/mern-ecommerce/actions/workflows/ci.yml/badge.svg?branch=master" alt="CI status for master" /></a>
-  <a href="https://github.com/ItsWanheda/mern-ecommerce/blob/master/LICENSE"><img src="https://img.shields.io/badge/License-MIT-68745f?style=flat-square" alt="MIT License" /></a>
+  <a href="https://github.com/ItsWanheda/mern-ecommerce/blob/master/LICENSE"><img src="https://img.shields.io/badge/License-GPL--2.0-68745f?style=flat-square" alt="GPL-2.0 License" /></a>
   <img src="https://img.shields.io/badge/Currency-IRT%20%7C%20Toman-16803c?style=flat-square" alt="IRT Toman only" />
   <img src="https://img.shields.io/badge/Payments-Zarinpal-4e7b59?style=flat-square" alt="Zarinpal only" />
 </p>
@@ -138,7 +138,7 @@ mern-ecommerce/
 
 ### Prerequisites
 
-- Node.js 20 or newer and npm.
+- Node.js 22 LTS (`>=22.0.0`) and npm.
 - MongoDB. Use a replica set or compatible managed deployment for production inventory transactions.
 - Redis for refresh-token storage and distributed rate limiting.
 - Cloudinary credentials for product image uploads.
@@ -305,7 +305,8 @@ Build and test from the repository root:
 ```bash
 npm run build
 npm test
-npm test --prefix backend
+npm run test:backend
+npm run test:frontend
 ```
 
 The backend suite covers IRT/Zarinpal policy, Persian search normalization, security headers/origin checks, and inventory reservation/recovery. Inventory integration tests need a dedicated disposable database configured through `MONGO_TEST_URI`; use a replica set for transaction-specific tests. Never point it to production or any database containing real orders.

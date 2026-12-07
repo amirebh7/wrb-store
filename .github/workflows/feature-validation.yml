@@ -7,10 +7,20 @@ on:
       - main
       - master
       - feat/admin-ux-404-analytics
+  pull_request:
+    branches:
+      - feat/persian-commerce-expansion
+      - main
+      - master
+      - feat/admin-ux-404-analytics
   workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: feature-validation-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build-and-test:
@@ -55,16 +65,13 @@ jobs:
           echo "MongoDB replica set did not become primary."
           exit 1
 
-      - name: Build frontend
-        run: npm run build --prefix frontend
+      - name: Build frontend and backend
+        run: npm run build
 
-      - name: Check backend source and tests
-        run: npm run build --prefix backend
-
-      - name: Run security and inventory recovery tests
+      - name: Run security, inventory recovery, and frontend tests
         env:
           MONGO_TEST_URI: mongodb://127.0.0.1:27017/mern_ecommerce_test?replicaSet=rs0
-        run: npm test --prefix backend
+        run: npm test
 
       - name: Stop test database
         if: always()
