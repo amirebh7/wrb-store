@@ -10,7 +10,13 @@ const configuredOrigins = () => {
   ].filter((value) => typeof value === "string" && value.trim());
 
   if (process.env.NODE_ENV !== "production") {
-    values.push("http://localhost:5173", "http://127.0.0.1:5173");
+    values.push("http://localhost:5173", "http://127.0.0.1:5173", "http://localhost:3000", "http://127.0.0.1:3000");
+  }
+  if (process.env.APP_URL) {
+    values.push(process.env.APP_URL);
+  }
+  if (process.env.SHARED_APP_URL) {
+    values.push(process.env.SHARED_APP_URL);
   }
 
   return new Set(values.map((value) => {
@@ -35,7 +41,12 @@ const normalizeOrigin = (value) => {
 
 const isAllowedOrigin = (origin) => {
   const normalized = normalizeOrigin(origin);
-  return Boolean(normalized && configuredOrigins().has(normalized));
+  if (!normalized) return false;
+  if (configuredOrigins().has(normalized)) return true;
+  if (process.env.NODE_ENV !== "production" && /^https:\/\/ais-(dev|pre)-[a-z0-9-]+\.run\.app$/i.test(normalized)) {
+    return true;
+  }
+  return false;
 };
 
 export const securityHeaders = (req, res, next) => {

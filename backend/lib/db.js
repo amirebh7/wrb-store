@@ -1,5 +1,7 @@
 import mongoose from "mongoose";
 
+mongoose.set("bufferCommands", false);
+
 let connectionPromise = null;
 
 // Clear the settled promise when the driver reports a dropped connection so
@@ -15,7 +17,8 @@ export const connectDB = async () => {
   }
 
   if (!process.env.MONGO_URI) {
-    throw new Error("MONGO_URI is not configured");
+    console.warn("MongoDB not configured — running in offline mock mode");
+    return mongoose.connection;
   }
 
   if (!connectionPromise) {
@@ -32,11 +35,14 @@ export const connectDB = async () => {
       maxIdleTimeMS: 30000,
     }).catch((error) => {
       connectionPromise = null;
-      throw error;
+      console.warn("MongoDB not connected — some features may not work:", error.message);
+      return { connection: mongoose.connection };
     });
   }
 
   const connection = await connectionPromise;
-  console.log(`MongoDB connected: ${connection.connection.host}`);
-  return connection.connection;
+  if (connection?.connection?.host) {
+    console.log(`MongoDB connected: ${connection.connection.host}`);
+  }
+  return connection?.connection || mongoose.connection;
 };

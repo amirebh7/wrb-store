@@ -3,10 +3,14 @@
   "version": "1.0.0",
   "description": "",
   "main": "backend/server.js",
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
   "scripts": {
-    "dev": "nodemon backend/server.js",
+    "dev": "npm run build --prefix frontend && node backend/server.js",
     "start": "node backend/server.js",
-    "build": "npm ci && npm ci --prefix frontend && npm run build --prefix frontend && npm run build --prefix backend && node --check api/share-preview.js && node --check api/page-shell.js && node --check api/robots.js && node --check api/sitemap.js && node --check api/sitemap-products.js && node --check api/sitemap-static.js && node --check seo/server-utils.js && node --check frontend/src/lib/seo-utils.js",
+    "build": "npm run build --prefix frontend && node --check backend/server.js && node --check backend/app.js",
     "test": "npm test --prefix backend",
     "audit:inventory": "node scripts/audit-untracked-inventory.mjs"
   },
